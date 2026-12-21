@@ -4,7 +4,7 @@ let te=false,opened=false,busy=false,blessing=false,showered=false
 const lang=(en,t)=>te?t:en
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxqt_PMLebzFEfc2YALZgWw5exE56Ip-WvZbMoQM4t4eW7uguzT_E6XeldeRQdDYbzsgA/exec'
 const VERSION='Royal plum'
-const sound=$('#sound'), music=$('#music'), audio=$('#audio')
+const sound=$('#sound'), audio=$('#audio')
 let muted=false,playing=false
 try{muted=sessionStorage.getItem('saira-muted')==='yes'}catch{}
 function audioUI(){
@@ -12,7 +12,6 @@ function audioUI(){
  sound.setAttribute('aria-pressed',String(active))
  sound.setAttribute('aria-label',active?lang('Mute music','సంగీతం ఆపండి'):lang('Play music','సంగీతం వినండి'))
  $('.soundText').textContent=active?lang('Mute','ఆపు'):muted?lang('Unmute','విను'):lang('Play','విను')
- music.classList.toggle('on',active)
 }
 function soundtrack(){
  if(muted)return
@@ -32,7 +31,6 @@ on('#sound',()=>{
  if(!opened&&!busy){storeMute(false);enter();return}
  toggleSong()
 })
-on('#songBtn',toggleSong)
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)audio.pause()})
 audioUI()
 function visitorId(){
@@ -150,6 +148,27 @@ function shower(){
  }rain=requestAnimationFrame(fall)
 }
 on('#shower',shower);on('.ritual',shower)
+
+const fx=document.createElement('canvas');fx.setAttribute('aria-hidden','true');fx.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';document.body.append(fx)
+const fc=fx.getContext('2d');let FW=0,FH=0,bits=[],fxOn=false
+function fxSize(){const d=Math.min(devicePixelRatio,2);FW=innerWidth;FH=innerHeight;fx.width=FW*d;fx.height=FH*d;fc.setTransform(d,0,0,d,0,0)}
+fxSize();addEventListener('resize',fxSize)
+const paper=['#f6d898','#d4ae5c','#f6679f','#c8102e','#ff9347','#de9cfe','#ffffff']
+const pickC=a=>a[Math.floor(rand()*a.length)]
+function cannon(left){for(let i=0;i<90;i++){const ang=left?-1.05+(rand()-.5)*.9:-Math.PI+1.05+(rand()-.5)*.9,sp=9+rand()*9;bits.push({k:'c',x:left?0:FW,y:FH,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-4,r:rand()*6,vr:(rand()-.5)*.4,w:6+rand()*7,h:4+rand()*6,c:pickC(paper),s:rand()*6})}}
+function paperRain(n){for(let i=0;i<n;i++)bits.push({k:'c',x:rand()*FW,y:-20-rand()*FH*.4,vx:(rand()-.5)*2,vy:2+rand()*3,r:rand()*6,vr:(rand()-.5)*.3,w:6+rand()*6,h:4+rand()*6,c:pickC(paper),s:rand()*6})}
+function rocket(x,y){bits.push({k:'r',x,y:FH+10,ty:y,vy:-(11+rand()*3),c:pickC(['#f6d898','#ff8fab','#ffd166','#de9cfe','#ffffff'])})}
+function pop(x,y,c){for(let i=0;i<70;i++){const a=i/70*Math.PI*2,sp=2+rand()*4.5;bits.push({k:'s',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:rand()<.3?'#fff':c,life:1,d:.012+rand()*.012})}}
+function paperBombs(){if(!motion)return;cannon(true);cannon(false);for(let i=0;i<6;i++)setTimeout(()=>rocket(FW*(.15+rand()*.7),FH*(.15+rand()*.3)),250+i*380);setTimeout(()=>paperRain(80),600);if(!fxOn){fxOn=true;requestAnimationFrame(fxTick)}}
+function fxTick(){
+ fc.clearRect(0,0,FW,FH);const next=[]
+ for(const p of bits){
+  if(p.k==='c'){p.vy=Math.min(p.vy+.18,5.5);p.vx*=.985;p.x+=p.vx+Math.sin((p.y+p.s*40)/40)*.8;p.y+=p.vy;p.r+=p.vr;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillStyle=p.c;fc.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));fc.restore();if(p.y<FH+30)next.push(p)}
+  else if(p.k==='r'){p.y+=p.vy;p.vy*=.985;fc.fillStyle=p.c;fc.beginPath();fc.arc(p.x,p.y,2.5,0,7);fc.fill();fc.fillStyle='rgba(255,220,150,.35)';fc.fillRect(p.x-1,p.y,2,18);if(p.y<=p.ty||p.vy>-2)pop(p.x,p.y,p.c);else next.push(p)}
+  else{p.vy+=.05;p.vx*=.97;p.vy*=.97;p.x+=p.vx;p.y+=p.vy;p.life-=p.d;fc.globalAlpha=Math.max(p.life,0);fc.fillStyle=p.c;fc.beginPath();fc.arc(p.x,p.y,2.2,0,7);fc.fill();fc.globalAlpha=1;if(p.life>0)next.push(p)}
+ }
+ bits=next;if(bits.length)requestAnimationFrame(fxTick);else{fxOn=false;fc.clearRect(0,0,FW,FH)}
+}
 const scratch=$('#scratch'),gold=$('#scratch canvas'),gc=gold.getContext('2d',{willReadFrequently:true})
 let drawn=false,down=false,points=0
 function resetGold(){
@@ -164,7 +183,7 @@ function resetGold(){
  gc.restore();hint()
 }
 function hint(){$('#hint').textContent=drawn?lang('Tag your wedding moments with #SaiRa','మీ పెళ్లి జ్ఞాపకాలకు #SaiRa జోడించండి'):lang('Scratch the gold or tap to reveal','బంగారు కార్డుపై రుద్దండి లేదా తాకండి')}
-function reveal(){if(drawn)return;drawn=true;celebrate(scratch);$("#tagShare").hidden=false;scratch.classList.add('done');hint();burst(60);$('#hint').setAttribute('aria-live','polite')}
+function reveal(){if(drawn)return;drawn=true;celebrate(scratch);paperBombs();$("#tagShare").hidden=false;scratch.classList.add('done');hint();burst(60);$('#hint').setAttribute('aria-live','polite')}
 function erase(e){
  if(!down||drawn)return;let rect=gold.getBoundingClientRect()
  gc.globalCompositeOperation='destination-out';gc.beginPath();gc.arc((e.clientX-rect.left)/rect.width*750,(e.clientY-rect.top)/rect.height*245,55,0,2*Math.PI);gc.fill()

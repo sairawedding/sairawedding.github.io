@@ -58,10 +58,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .theme-maroon .tal{box-shadow:0 0 0 6px #143526,0 0 0 8px var(--gold2),0 20px 50px rgba(0,0,0,.4)}
 .theme-maroon .tera{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 7px),linear-gradient(170deg,#1f7a4a,#145236 60%,#0e3a26)}
 .theme-maroon .tera::before{box-shadow:inset 0 0 0 5px #145236,inset 0 0 0 7px var(--gold2)}
+.theme-plum{--green:#4a1235;--green2:#6b1a4a;--ivory:#fdf1f3;--paper:#fffafb;--kum:#b3124e;--muted:#6b5560}
+.theme-plum header{background:rgba(74,18,53,.95)}
+.theme-plum #home{background:#4a1235 radial-gradient(ellipse at 50% 30%,#7a2459 0,#4a1235 70%)}
+.theme-plum.op-tera #gate,.theme-plum #gate{background:radial-gradient(ellipse at 50% 40%,#7a2459,#4a1235 70%)}
+.theme-plum .door{background-color:#4a1235}
+.theme-plum #talambralu{background:linear-gradient(180deg,#6b1a4a,#8e2a60)}
+.theme-plum .tal{box-shadow:0 0 0 6px #6b1a4a,0 0 0 8px var(--gold2),0 20px 50px rgba(0,0,0,.4)}
+.theme-plum .screen{background:linear-gradient(135deg,#6b1a4a,#2e0a20)}
+.theme-plum .tap{background:rgba(74,18,53,.85)}
+.no-wish #wishes{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.kolam *{stroke-dashoffset:0}}
 </style>
 </head>
-<body class="locked mug op-tera">
+<body class="locked mug op-tera no-wish">
 <canvas id="fx"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -140,8 +150,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .seal svg{width:100%;height:100%}
 .doors-in .names{font:400 clamp(40px,11vw,62px)/1.1 var(--script);color:#fff;margin:0 0 22px}
 .hint{font-size:14px;margin-top:14px;opacity:.8}
+.cover{position:absolute;inset:0;z-index:5;display:none;grid-template-columns:1fr 1fr;background:#4a1235;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.op-cover .cover{display:grid}
+.op-cover .tera,.op-cover .rod,.op-cover .door,.op-cover .doors-in,.op-cover #gate>.toran{display:none}
+#gate.open .cover{transform:translateY(-102%)}
+.cover .ph{background:url(namaskaram.jpg) 50% 30%/cover;order:2;position:relative}
+.cover .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4a1235 0,rgba(74,18,53,0) 30%)}
+.cover .txt{order:1;display:grid;place-items:center;text-align:center;padding:28px 20px;color:#fff;background:radial-gradient(circle at 50% 40%,#7a2459,#4a1235 75%);position:relative}
+.cover .txt::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(212,174,92,.6);border-radius:6px;pointer-events:none}
+.cover .sri{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:700 26px var(--te);color:var(--gold2)}
+.cover .ko{font:500 13px var(--body);letter-spacing:.2em;color:var(--gold2);margin:0}
+.cover .nm{font:400 clamp(46px,7vw,76px)/1.05 var(--script);color:#fff;margin:8px 0}
+.cover .amp{display:block;font:400 32px var(--script);color:var(--gold)}
+.cover .dt{font:600 15px var(--body);letter-spacing:.2em;color:var(--gold2);margin:6px 0 22px}
+@media(max-width:760px){.cover{grid-template-columns:1fr;grid-template-rows:52% 48%}.cover .ph{order:1}.cover .txt{order:2}.cover .ph::after{background:linear-gradient(0deg,#4a1235 0,rgba(74,18,53,0) 35%)}.cover .nm{font-size:44px;margin:4px 0}.cover .amp{font-size:26px}.cover .sri{display:none}.cover .dt{margin-bottom:14px}}
 </style>
 <div id="gate" aria-label="Invitation cover">
+  <div class="cover"><div class="ph" role="img" aria-label="Sai Tejasri and Rakesh with folded hands"></div><div class="txt"><div>
+    <div class="sri">శ్రీ</div>
+    <p class="ko" data-t="coverKo">THE WEDDING OF</p>
+    <p class="nm"><span data-t="bride">Sai Tejasri</span><span class="amp">&amp;</span><span data-t="groom">Rakesh</span></p>
+    <p class="dt" data-t="coverDate">12 FEBRUARY 2027</p>
+    <button class="btn" data-open data-t="openBtn">Open the Invitation</button>
+    <p class="hint" data-t="gateHint">Turn up your volume for music</p>
+  </div></div></div>
   <div class="door l"></div><div class="door r"></div>
   <svg class="toran" viewBox="0 0 600 76" preserveAspectRatio="none" aria-hidden="true"><use href="#toranSym"/></svg>
   <span class="rod"></span>
@@ -458,6 +490,30 @@ html[lang=te] .ev-top h3{font-size:24px;line-height:1.4}
 </section>
 
 <style>
+#wishes{background:var(--ivory);text-align:center}
+.wish{background:var(--paper);border:1px solid #ecd6dc;border-radius:24px;padding:24px 20px;display:grid;gap:14px;text-align:left;box-shadow:0 10px 30px rgba(74,18,53,.1)}
+.wish .btn{justify-self:center}
+.wish-done{display:none;font:400 40px/1.2 var(--script);color:var(--kum);margin:10px 0 0}
+html[lang=te] .wish-done{font:700 24px/1.5 var(--head)}
+.wished .wish{display:none}.wished .wish-done{display:block}
+.letter{display:block;width:70px;height:56px;margin:0 auto 10px}
+</style>
+<section id="wishes">
+  <div class="wrap" id="wishWrap">
+    <svg class="letter rise" viewBox="0 0 70 56" aria-hidden="true"><rect x="3" y="8" width="64" height="44" rx="5" fill="#fff" stroke="#d4ae5c" stroke-width="2"/><path d="M3 12 L35 34 L67 12" fill="none" stroke="#d4ae5c" stroke-width="2"/><circle cx="35" cy="34" r="8" fill="#b3124e"/><path d="M35 38 l-4-4 a2.5 2.5 0 0 1 4-3 a2.5 2.5 0 0 1 4 3z" fill="#fff"/></svg>
+    <h2 class="rise" data-t="wishTitle">A Note for the Couple</h2>
+    <p class="sub rise" data-t="wishSub">Send Sai Tejasri and Rakesh a little good-luck note. They will read every one.</p>
+    <div class="wish rise">
+      <div><label for="wName" data-t="wName">Your name</label><input type="text" id="wName" autocomplete="name"></div>
+      <div><label for="wMsg" data-t="wMsg">Your wishes</label><textarea id="wMsg"></textarea></div>
+      <p class="msg" id="wishMsg" role="alert"></p>
+      <button class="btn" id="wishBtn" data-t="wishBtn">Send my wishes ♥</button>
+    </div>
+    <p class="wish-done" data-t="wishDone">Thank you for your lovely wishes!</p>
+  </div>
+</section>
+
+<style>
 .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 auto 22px;max-width:440px;text-align:center}
 .steps div{display:grid;justify-items:center;gap:2px}
 .steps svg{width:26px;height:40px;fill:rgba(241,219,160,.18);transition:fill .5s,filter .5s,transform .5s}
@@ -577,7 +633,7 @@ footer small{color:#9fb3a5}
 #picker p{margin:0 0 10px;font-size:13px;color:var(--muted)}
 #picker .pk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #efe5cb;font-size:15px}
 #picker .pk input{width:22px;height:22px;accent-color:var(--green)}
-#picker .seg{display:flex;gap:6px}
+#picker .seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 #picker .seg button{min-height:34px;padding:0 10px;border-radius:999px;border:1.5px solid #dccfae;background:#fff;font:500 14px var(--body);cursor:pointer}
 #picker .seg button[aria-pressed=true]{background:var(--green);color:var(--gold2);border-color:var(--green)}
 #picker .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -590,7 +646,7 @@ footer small{color:#9fb3a5}
   <h4>Sweety's picks</h4>
   <div class="body">
     <p>Turn each idea on or off and see the invite change.</p>
-    <div class="pk"><span>Opening</span><div class="seg"><button id="pkTera" aria-pressed="true">Tera curtain</button><button id="pkDoors" aria-pressed="false">Gate doors</button></div></div>
+    <div class="pk"><span>Opening</span><div class="seg"><button id="pkTera" aria-pressed="true">Tera curtain</button><button id="pkDoors" aria-pressed="false">Gate doors</button><button id="pkCover" aria-pressed="false">Photo cover</button></div></div>
     <label class="pk"><span>Ritual story chapters + Saptapadi steps</span><input type="checkbox" id="pkStory" checked></label>
     <label class="pk"><span>Talambralu blessing shower</span><input type="checkbox" id="pkTal" checked></label>
     <label class="pk"><span>Muggulu + banana pandiri</span><input type="checkbox" id="pkMug" checked></label>
@@ -605,11 +661,12 @@ footer small{color:#9fb3a5}
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqt_PMLebzFEfc2YALZgWw5exE56Ip-WvZbMoQM4t4eW7uguzT_E6XeldeRQdDYbzsgA/exec';
 const VERSION = 'Full traditional';
 const MUSIC_FILE = 'music.mp3';
-const DESIGN = { opening: 'tera', story: true, talambralu: true, muggulu: true, countdown: true, theme: 'green' };
+const DESIGN = { opening: 'tera', story: true, talambralu: true, muggulu: true, countdown: true, theme: 'green', wishes: false };
 const PICKS_KEY = 'invitePicks_full';
 
 const T = {
   en: {
+    coverKo:'THE WEDDING OF', coverDate:'12 FEBRUARY 2027', wishTitle:'A Note for the Couple', wishSub:'Send Sai Tejasri and Rakesh a little good-luck note. They will read every one.', wName:'Your name', wMsg:'Your wishes', wishBtn:'Send my wishes ♥', wishNeed:'Please write your name and a few words.', wishDone:'Thank you for your lovely wishes!',
     teraKick:'Behind this tera, a new beginning awaits', teraBtn:'Lower the Tera', openBtn:'Open the Invitation', gateHint:'Turn up your volume for music', navRsvp:'RSVP',
     blessing:'Srirasthu · Subhamasthu · Avighnamasthu', heroKicker:'Wedding Invitation', bride:'Sai Tejasri', groom:'Rakesh',
     heroDate:'12 February 2027', heroPlace:'Cumming, Georgia, USA', scrollCue:'Scroll to begin their story ↓',
@@ -649,6 +706,7 @@ const T = {
     ty:'Thank You', tyLine:"Your presence and blessings mean the world to us. We can't wait to celebrate with you."
   },
   te: {
+    coverKo:'వివాహ మహోత్సవం', coverDate:'12 ఫిబ్రవరి 2027', wishTitle:'వధూవరులకు ఒక చిన్న మాట', wishSub:'సాయి తేజ శ్రీ, రాకేష్ లకు శుభాకాంక్షలు రాసి పంపండి. ప్రతి ఒక్కటీ వారు చదువుతారు.', wName:'మీ పేరు', wMsg:'మీ శుభాకాంక్షలు', wishBtn:'శుభాకాంక్షలు పంపండి ♥', wishNeed:'దయచేసి మీ పేరు, కొన్ని మాటలు రాయండి.', wishDone:'మీ చక్కని శుభాకాంక్షలకు ధన్యవాదాలు!',
     teraKick:'ఈ తెర వెనుక ఒక కొత్త జీవితం ఎదురుచూస్తోంది', teraBtn:'తెర దించండి', openBtn:'ఆహ్వానాన్ని తెరవండి', gateHint:'సంగీతం కోసం వాల్యూమ్ పెంచండి', navRsvp:'హాజరు',
     blessing:'శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు', heroKicker:'వివాహ ఆహ్వాన శుభపత్రిక', bride:'సాయి తేజ శ్రీ', groom:'రాకేష్',
     heroDate:'12 ఫిబ్రవరి 2027', heroPlace:'కమ్మింగ్, జార్జియా, యు.ఎస్.ఏ.', scrollCue:'వారి కథ కోసం కిందకి స్క్రోల్ చేయండి ↓',
@@ -1097,20 +1155,42 @@ $('upBtn').addEventListener('click', async () => {
   if (okCount) celebrate();
 });
 
+$('wishBtn').addEventListener('click', async () => {
+  const name = $('wName').value.trim(), message = $('wMsg').value.trim();
+  if (!name || !message) { $('wishMsg').textContent = t('wishNeed'); return; }
+  $('wishMsg').textContent = '';
+  const btn = $('wishBtn'); btn.disabled = true; btn.textContent = t('sending');
+  try {
+    const res = await send({ type: 'wish', version: VERSION, visitor: visitorId(), lang, name, message });
+    if (!res || !res.ok) throw new Error('fail');
+    $('wishWrap').classList.add('wished');
+    $('wName').value = ''; $('wMsg').value = '';
+    celebrate();
+  } catch (err) {
+    $('wishMsg').textContent = t('sendFail');
+  } finally {
+    btn.disabled = false; btn.textContent = t('wishBtn');
+  }
+});
+
 const design = { ...DESIGN };
 try { Object.assign(design, JSON.parse(store.get(PICKS_KEY) || '{}')); } catch (e) {}
 function applyDesign() {
   body.classList.toggle('op-tera', design.opening === 'tera');
-  body.classList.toggle('op-doors', design.opening !== 'tera');
+  body.classList.toggle('op-doors', design.opening === 'doors');
+  body.classList.toggle('op-cover', design.opening === 'cover');
+  body.classList.toggle('no-wish', !design.wishes);
+  body.classList.toggle('theme-plum', design.theme === 'plum');
   body.classList.toggle('no-story', !design.story);
   body.classList.toggle('no-tal', !design.talambralu);
   body.classList.toggle('mug', design.muggulu);
   body.classList.toggle('no-mug', !design.muggulu);
   body.classList.toggle('no-cd', !design.countdown);
   body.classList.toggle('theme-maroon', design.theme === 'maroon');
-  document.querySelector('meta[name=theme-color]').content = design.theme === 'maroon' ? '#5e0b1c' : '#143526';
+  document.querySelector('meta[name=theme-color]').content = design.theme === 'maroon' ? '#5e0b1c' : design.theme === 'plum' ? '#4a1235' : '#143526';
   $('pkTera').setAttribute('aria-pressed', design.opening === 'tera');
-  $('pkDoors').setAttribute('aria-pressed', design.opening !== 'tera');
+  $('pkDoors').setAttribute('aria-pressed', design.opening === 'doors');
+  $('pkCover').setAttribute('aria-pressed', design.opening === 'cover');
   $('pkStory').checked = design.story; $('pkTal').checked = design.talambralu; $('pkMug').checked = design.muggulu; $('pkCd').checked = design.countdown;
   document.querySelectorAll('.rise').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); });
 }
@@ -1119,6 +1199,7 @@ if (location.hash === '#choose') body.classList.add('choose');
 addEventListener('hashchange', () => body.classList.toggle('choose', location.hash === '#choose'));
 $('pkTera').addEventListener('click', () => { design.opening = 'tera'; savePicks(); });
 $('pkDoors').addEventListener('click', () => { design.opening = 'doors'; savePicks(); });
+$('pkCover').addEventListener('click', () => { design.opening = 'cover'; savePicks(); });
 $('pkStory').addEventListener('change', e => { design.story = e.target.checked; savePicks(); });
 $('pkTal').addEventListener('change', e => { design.talambralu = e.target.checked; savePicks(); });
 $('pkMug').addEventListener('change', e => { design.muggulu = e.target.checked; savePicks(); });
@@ -1130,7 +1211,7 @@ $('pkReplay').addEventListener('click', () => {
   body.classList.add('locked');
 });
 $('pkCopy').addEventListener('click', async () => {
-  const txt = `Sweety's picks for the invite:\n• Opening: ${design.opening === 'tera' ? 'Tera curtain' : 'Gate doors'}\n• Ritual story chapters: ${design.story ? 'Yes' : 'No'}\n• Talambralu blessing shower: ${design.talambralu ? 'Yes' : 'No'}\n• Muggulu + pandiri: ${design.muggulu ? 'Yes' : 'No'}\n• Muhurtham countdown: ${design.countdown ? 'Yes' : 'No'}`;
+  const txt = `Sweety's picks for the invite:\n• Opening: ${design.opening === 'tera' ? 'Tera curtain' : design.opening === 'cover' ? 'Photo cover' : 'Gate doors'}\n• Ritual story chapters: ${design.story ? 'Yes' : 'No'}\n• Talambralu blessing shower: ${design.talambralu ? 'Yes' : 'No'}\n• Muggulu + pandiri: ${design.muggulu ? 'Yes' : 'No'}\n• Muhurtham countdown: ${design.countdown ? 'Yes' : 'No'}`;
   try { await navigator.clipboard.writeText(txt); $('pkMsg').textContent = 'Copied! Paste it in a message to Loki.'; }
   catch (e) { $('pkMsg').textContent = txt; }
 });

@@ -8,6 +8,19 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="garland.css">
 <link rel="stylesheet" href="saira.css">
+<style>
+.marks{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:44px auto 0}
+.mark{display:flex;flex-direction:column;align-items:center;gap:14px}
+.opt{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f9d994;opacity:.7;border:1px dashed #f9d99488;padding:5px 10px;border-radius:20px}
+.srmark{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;color:#f8d68b;font:italic 76px/1 var(--serif);border:2px solid #e6bc70;box-shadow:0 0 0 6px #351634,0 0 0 8px #c5924399;position:relative}
+.srmark span{display:inline-block;transform:translate(-8px,-6px)}.srmark span+span{transform:translate(4px,14px)}
+.srmark:before{content:'';position:absolute;inset:-22px;background:url(rangoli.svg) center/contain;opacity:.18;border-radius:50%}
+.sitarama{width:min(230px,62vw);aspect-ratio:1}
+.glow{opacity:0;transform:scale(.94);transition:opacity 1.4s ease,transform 1.4s ease}
+.glow.in{opacity:1;transform:none;animation:goldglow 3.6s ease-in-out 1.4s infinite}
+@keyframes goldglow{0%,100%{filter:drop-shadow(0 0 4px #f9d99433)}50%{filter:drop-shadow(0 0 16px #f9d994aa)}}
+@media(prefers-reduced-motion:reduce){.glow{opacity:1;transform:none;transition:none}.glow.in{animation:none}}
+</style>
 </head>
 <body class="closed">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -63,6 +76,10 @@
 <div class="rule"><svg><use href="#lotus"/></svg></div>
 <div class="label until" data-te="సుముహూర్తానికి ఇంకా">Counting down to our muhurtham</div><div id="countdown" aria-label="Countdown to the wedding"></div>
 <button class="plain" id="eventsLink" data-te="వేడుకల వివరాలు">View celebrations</button>
+<div class="marks">
+<div class="mark"><div class="opt">Option 1</div><div class="srmark glow" aria-label="Sai Tejasri and Rakesh monogram"><div><span>S</span><span>R</span></div></div></div>
+<div class="mark"><div class="opt">Option 2</div><img class="sitarama glow" src="sitarama.svg" alt="Sita Rama Kalyanam"></div>
+</div>
 </div>
 </section>
 <section id="events"><div class="toran" aria-hidden="true"></div>

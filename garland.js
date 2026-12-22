@@ -138,6 +138,10 @@ function thanks(){$('#thanks').textContent=showered?lang('Thank you for your ble
 function shower(){
  showered=true;thanks();blessings++;pendingBless++;blessUI();if(!motion)return
  if(innerWidth<901) $('.ritual').scrollIntoView({block:'start',behavior:'smooth'})
+ riceFall()
+}
+function riceFall(){
+ if(!motion)return
  burst(50);celebrate($('.ritual'));cancelAnimationFrame(rain);let begun=performance.now()
  const grains=Array.from({length:510},(_,i)=>({x:rand()*850,y:-6,dx:rand()*200-100,delay:rand()*1.8,a:rand()*9,c:['#ffc113','#ffea74','#fff4c9','#ea8b09'][i%4]}))
  function fall(now){
@@ -393,3 +397,17 @@ if(motion){
   }
  }
 }
+
+function autoPlay(target,play){
+ if(!target||!('IntersectionObserver' in window))return
+ let timer=0
+ new IntersectionObserver(list=>{
+  const seen=list[0].isIntersecting
+  clearTimeout(timer)
+  if(seen)timer=setTimeout(()=>{if(opened)play()},1000)
+ },{threshold:.5}).observe(target)
+}
+autoPlay($('.ritual'),riceFall)
+autoPlay($('#scratch'),paperBombs)
+autoPlay($('.schedule article'),paperBombs)
+if('IntersectionObserver' in window){const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.4});document.querySelectorAll('.glow').forEach(e=>io.observe(e))}else document.querySelectorAll('.glow').forEach(e=>e.classList.add('in'))

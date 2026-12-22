@@ -19,6 +19,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="garland.css">
 <link rel="stylesheet" href="saira.css">
+<style>
+.marks{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:44px auto 0}
+.sitarama{width:min(230px,62vw);aspect-ratio:1}
+.glow{opacity:0;transform:scale(.94);transition:opacity 1.4s ease,transform 1.4s ease}
+.glow.in{opacity:1;transform:none;animation:goldglow 3.6s ease-in-out 1.4s infinite}
+@keyframes goldglow{0%,100%{filter:drop-shadow(0 0 4px #f9d99433)}50%{filter:drop-shadow(0 0 16px #f9d994aa)}}
+@media(prefers-reduced-motion:reduce){.glow{opacity:1;transform:none;transition:none}.glow.in{animation:none}}
+</style>
 </head>
 <body class="closed">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -74,6 +82,7 @@
 <div class="rule"><svg><use href="#lotus"/></svg></div>
 <div class="label until" data-te="సుముహూర్తానికి ఇంకా">Counting down to our muhurtham</div><div id="countdown" aria-label="Countdown to the wedding"></div>
 <button class="plain" id="eventsLink" data-te="వేడుకల వివరాలు">View celebrations</button>
+<div class="marks"><img class="sitarama glow" src="sitarama.svg?v=5" alt="Sita Rama Kalyanam"></div>
 </div>
 </section>
 <section id="events"><div class="toran" aria-hidden="true"></div>
@@ -166,5 +175,5 @@
 <a class="waLink" rel="noopener noreferrer" target="_blank" data-te="వాట్సాప్ తెరవండి">Open WhatsApp ↗</a><button type="button" id="shareNote" hidden data-te="షేర్ చేయండి">Share message</button><button type="button" id="copyNote" data-te="సందేశం కాపీ చేయండి">Copy message</button><div role="status" class="copyresult"></div></div>
 </form></dialog>
 
-<script src="garland.js"></script>
+<script src="garland.js?v=5"></script>
 </body></html>

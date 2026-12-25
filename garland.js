@@ -3,7 +3,7 @@ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 let te=false,opened=false,busy=false,blessing=false,showered=false
 const lang=(en,t)=>te?t:en
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxqt_PMLebzFEfc2YALZgWw5exE56Ip-WvZbMoQM4t4eW7uguzT_E6XeldeRQdDYbzsgA/exec'
-const VERSION='Royal plum'
+const VERSION=document.documentElement.dataset.version||'Royal plum'
 const sound=$('#sound'), audio=$('#audio')
 let muted=false,playing=false
 try{muted=sessionStorage.getItem('saira-muted')==='yes'}catch{}
